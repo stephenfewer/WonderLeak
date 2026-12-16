@@ -1,7 +1,5 @@
-# Local planning and workspace instructions.
+# Local planning notes.
 /ROADMAP.md
-/AGENTS.md
-/BUILDING.md
 
 # Build, test, documentation, and release output.
 /build/

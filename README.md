@@ -72,8 +72,10 @@ guaranteed response times or future releases.
 reproducible bug or suggestion. Leave out personal paths, private symbols,
 sensitive logs and session files. [Report security issues privately](SECURITY.md).
 
-Focused pull requests are welcome. Explain the change and what you tested.
-Only submit work you can share under the MIT License.
+Focused pull requests are welcome. The [contributor guide](AGENTS.md)
+explains how to build and test your change and when to update the release
+notes. Explain the change and what you tested. Only submit work you can
+share under the MIT License.
 
 ## License and dependencies
 
