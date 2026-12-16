@@ -1,0 +1,82 @@
+name: Security Analysis
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+  # A repository can become public without another push to its default branch.
+  public:
+  workflow_dispatch:
+
+concurrency:
+  group: security-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  secret-scan:
+    name: Secret scan
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout complete history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Scan reachable history
+        shell: pwsh
+        run: |
+          ./tools/Invoke-Gitleaks.ps1 `
+            -ReportPath build/_build/gitleaks.sarif
+
+      - name: Preserve secret-scan report
+        if: failure()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: gitleaks-report
+          if-no-files-found: warn
+          retention-days: 14
+          path: build/_build/gitleaks.sarif
+
+  codeql:
+    name: CodeQL (C++, C#)
+    # GitHub code scanning is unavailable for private personal repositories.
+    # Keep normal reporting for public repositories and organization-owned projects.
+    if: ${{ !(github.event.repository.private && github.event.repository.owner.type == 'User') }}
+    runs-on: windows-2022
+    permissions:
+      actions: read
+      contents: read
+      packages: read
+      security-events: write
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@7211b7c8077ea37d8641b6271f6a365a22a5fbfa # v4.36.0
+        with:
+          languages: c-cpp,csharp
+          build-mode: manual
+
+      - name: Build analyzed code
+        shell: pwsh
+        run: |
+          ./tools/Invoke-Build.ps1 `
+            -Platform x64 `
+            -Configuration Release `
+            -SkipTests `
+            -Rebuild
+
+      - name: Analyze
+        uses: github/codeql-action/analyze@7211b7c8077ea37d8641b6271f6a365a22a5fbfa # v4.36.0
+        with:
+          category: /language:compiled

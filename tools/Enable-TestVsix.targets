@@ -1,0 +1,9 @@
+<Project DefaultTargets="EnableWonderLeak">
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\VSSDK\Microsoft.VsSDK.targets" />
+  <!-- Use the SDK's extension manager with the same test suffix as Test-VisualStudio.ps1. -->
+  <Target Name="EnableWonderLeak">
+    <EnableLoadingAllExtensions DevenvInstallationDirectory="$(IDEPath)" RootSuffix="WonderLeakTest" />
+    <EnableExtension DevenvInstallationDirectory="$(IDEPath)" RootSuffix="WonderLeakTest"
+                     VsixIdentifier="$(ExtensionId)" VsixVersion="$(ExtensionVersion)" FailIfNotInstalled="true" />
+  </Target>
+</Project>

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}
+    <title>WonderLeak Help: {{ title | first }}</title>
+{% endblock %}
+
+
+{% block content %}
+
+    {% if title is defined %}
+    <div class="page-header">
+        <h1 class="display-4">{{ title | first }} </h1>
+        <p class="lead">{{ desc | first }}</p>
+        <p>
+            <span class="version">Version {{ version | first }}</span>
+            {% for email in authors %}
+            <img src="{{ email | gravatar }}" class="avatar" alt="{{ email }}" title="{{ email }}" />
+            {% endfor %}
+        </p>
+
+        {% if percent and percent != ['100'] %}
+            <hr class="my-4">
+            <p>This document is approximately {{ percent | first }}% complete.
+                <div class="progress">
+                  <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width:  {{ percent | first }}%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+                </p>
+        {% endif %}
+    </div>
+    <br/>
+    {% endif %}
+
+    <div class="page-md">
+        {# Docnado only rewrites links ending in .md during static export.
+           Preserve fragment links in the live preview and external URLs. #}
+        {% if config.FREEZER_RELATIVE_URLS and '.md#' in content %}
+            {%- set parts = content.split('<a href="') -%}
+            {{ parts[0] }}
+            {%- for part in parts[1:] -%}
+                {%- set href, rest = part.split('"', 1) -%}
+                {%- set path, separator, fragment = href.partition('#') -%}
+                {%- if separator and path.endswith('.md') and ':' not in path and not path.startswith('/') -%}
+                    {%- set href = path[:-3] ~ '.html#' ~ fragment -%}
+                {%- endif -%}
+                <a href="{{ href }}"{{ rest }}
+            {%- endfor %}
+        {% else %}
+            {{ content }}
+        {% endif %}
+    </div>
+	
+	<p class="text-center">WonderLeak is available under the MIT License.</p>
+{% endblock %}

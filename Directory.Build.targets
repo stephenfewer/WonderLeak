@@ -1,0 +1,19 @@
+<Project>
+  <PropertyGroup Condition="'$(ContinuousIntegrationBuild)' == 'true'">
+    <Deterministic>true</Deterministic>
+    <PathMap>$(WonderLeakSourceRoot)=$(WonderLeakCanonicalSourceRoot)</PathMap>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup Condition="'$(ContinuousIntegrationBuild)' == 'true' and '$(MSBuildProjectExtension)' == '.vcxproj' and '$(ConfigurationType)' != 'Makefile'">
+    <ClCompile>
+      <PreprocessorDefinitions>APPLICATION_BUILD_TIMESTAMP_UTC=$(WonderLeakBuildTimestampUtc);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <!-- Serialize each project's compiler-PDB writes so stream order is reproducible. -->
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>false</MultiProcessorCompilation>
+      <AdditionalOptions>/Zf /experimental:deterministic /pathmap:"$(WonderLeakSourceRoot)"="$(WonderLeakCanonicalSourceRoot)" %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <AdditionalOptions>/Brepro /PDBALTPATH:%_PDB% %(AdditionalOptions)</AdditionalOptions>
+    </Link>
+  </ItemDefinitionGroup>
+</Project>

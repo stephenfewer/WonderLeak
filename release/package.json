@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "name": "WonderLeak",
+  "version": "1.5.0",
+  "canonicalSourceRoot": "C:\\src\\WonderLeak",
+  "approvedArtifactEmails": [
+    "vivek.mt@gmail.com"
+  ],
+  "commonFiles": [
+    {
+      "source": "LICENSE.md",
+      "destination": "LICENSE.md",
+      "normalizeText": true
+    },
+    {
+      "source": "THIRD_PARTY_LICENSES.md",
+      "destination": "THIRD_PARTY_LICENSES.md",
+      "normalizeText": true
+    },
+    {
+      "source": "RELEASE_NOTES.md",
+      "destination": "RELEASE_NOTES.md",
+      "normalizeText": true
+    },
+    {
+      "source": "src/WonderLeakAPI.h",
+      "destination": "include/WonderLeakAPI.h",
+      "normalizeText": true
+    }
+  ],
+  "architectures": {
+    "x86": {
+      "applicationFiles": [
+        "WonderLeakCLI.exe",
+        "WonderLeakGUI.exe",
+        "WonderLeakHook32.dll",
+        "WonderLeakSymbols.exe",
+        "WonderLeakVS.vsix"
+      ],
+      "symbolFiles": [
+        "WonderLeakCLI.pdb",
+        "WonderLeakGUI.pdb",
+        "WonderLeakHook32.pdb",
+        "WonderLeakSymbols.pdb",
+        "WonderLeakVS.pdb"
+      ]
+    },
+    "x64": {
+      "applicationFiles": [
+        "WonderLeakCLI.exe",
+        "WonderLeakGUI.exe",
+        "WonderLeakHook32.dll",
+        "WonderLeakHook64.dll",
+        "WonderLeakSymbols.exe",
+        "WonderLeakVS.vsix"
+      ],
+      "symbolFiles": [
+        "WonderLeakCLI.pdb",
+        "WonderLeakGUI.pdb",
+        "WonderLeakHook32.pdb",
+        "WonderLeakHook64.pdb",
+        "WonderLeakSymbols.pdb",
+        "WonderLeakVS.pdb"
+      ]
+    }
+  },
+  "debuggingTools": [
+    "dbghelp.dll",
+    "srcsrv.dll",
+    "symsrv.dll",
+    "symsrv.yes"
+  ]
+}

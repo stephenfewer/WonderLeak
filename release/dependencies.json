@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "innoSetup": {
+    "version": "7.0.2",
+    "source": "https://jrsoftware.org/isdl.php",
+    "license": "Inno Setup License",
+    "compilerSha256": "0ff6140d641f84b64204a2c4d52207c6fc437c9f4db8779c83083d84f7e3d70d",
+    "installer": {
+      "name": "innosetup-7.0.2-x64.exe",
+      "url": "https://github.com/jrsoftware/issrc/releases/download/is-7_0_2/innosetup-7.0.2-x64.exe",
+      "sha256": "5ad54ca3def786f8f4212552e54cc6d8d61329e2d24a1cfee0571d42c2684ff1",
+      "publisher": "Pyrsys B.V."
+    }
+  },
+  "visualCppRedistributable": {
+    "version": "14.51.36247.0",
+    "source": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170",
+    "license": "Microsoft Visual Studio license terms and Microsoft Software License Terms",
+    "files": [
+      {
+        "architecture": "x86",
+        "name": "vc_redist.x86.exe",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/ddfd326a-05c1-4646-9cf7-9fbc5206a9e8/F0BAB33A302B3CDB2E11113760D016F54FD3D2632C65BA7834FAC4F0ABD7F1A3/VC_redist.x86.exe",
+        "sha256": "f0bab33a302b3cdb2e11113760d016f54fd3d2632c65ba7834fac4f0abd7f1a3"
+      },
+      {
+        "architecture": "x64",
+        "name": "vc_redist.x64.exe",
+        "url": "https://download.visualstudio.microsoft.com/download/pr/ebdab8e5-1d7b-4d9f-a11b-cbb1720c3b12/843068991DAAA1F73AD9F6239BCE4D0F6A07A51F18C37EA2A867E9BECA71295C/VC_redist.x64.exe",
+        "sha256": "843068991daaa1f73ad9f6239bce4d0f6a07a51f18c37ea2a867e9beca71295c"
+      }
+    ]
+  },
+  "debuggingTools": {
+    "version": "10.0.26100.8876",
+    "source": "https://learn.microsoft.com/en-us/windows/apps/windows-sdk/downloads",
+    "redistList": "https://learn.microsoft.com/en-us/legal/windows-sdk/redist",
+    "license": "Microsoft Windows SDK license terms",
+    "packages": [
+      {
+        "architecture": "x86",
+        "name": "X86 Debuggers And Tools-x86_en-us.msi",
+        "url": "https://download.microsoft.com/download/f4a33153-cbb3-411a-abaf-62e657164eba/KIT_BUNDLE_WINDOWSSDK_MEDIACREATION/Installers/X86%20Debuggers%20And%20Tools-x86_en-us.msi",
+        "sha256": "f3d632334ff68cc132652a09067ce206992b5d9042d5c026d16177ff4e6f6b1c"
+      },
+      {
+        "architecture": "x64",
+        "name": "X64 Debuggers And Tools-x64_en-us.msi",
+        "url": "https://download.microsoft.com/download/f4a33153-cbb3-411a-abaf-62e657164eba/KIT_BUNDLE_WINDOWSSDK_MEDIACREATION/Installers/X64%20Debuggers%20And%20Tools-x64_en-us.msi",
+        "sha256": "bdd8fd9d54c33bf4d7dab03c030158a73962bcc6fc53cbac39db2db2f14cedbe"
+      }
+    ],
+    "files": [
+      {
+        "architecture": "x86",
+        "name": "dbghelp.dll",
+        "sha256": "39b0803ab79f985f4f2ed77c5b8d7fccb58890ebadb67236c70e138d5a4db257"
+      },
+      {
+        "architecture": "x86",
+        "name": "srcsrv.dll",
+        "sha256": "410d9485a687cb156c2cd42451cd90dd002e07a2a84a80ce9e7d31732303a34b"
+      },
+      {
+        "architecture": "x86",
+        "name": "symsrv.dll",
+        "sha256": "55b596a4e74a66c309c5145318e85ba691a5cbb63ce93bc686acdc7c67911fe5"
+      },
+      {
+        "architecture": "x86",
+        "name": "symsrv.yes",
+        "sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+      },
+      {
+        "architecture": "x64",
+        "name": "dbghelp.dll",
+        "sha256": "00a3bfe31d95a8b2da21d0b6269797f37d3be73efe1f1cf18b4a73fcf737b7b6"
+      },
+      {
+        "architecture": "x64",
+        "name": "srcsrv.dll",
+        "sha256": "31905386cd12262a81710ccd2bbe508bf1b1f9e25c16a4239445933c3adfbd27"
+      },
+      {
+        "architecture": "x64",
+        "name": "symsrv.dll",
+        "sha256": "addbc068b62de611ddee7ae4ba4152a0f2aa50a653008c7c928d8d035f4f820b"
+      },
+      {
+        "architecture": "x64",
+        "name": "symsrv.yes",
+        "sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+      }
+    ]
+  }
+}
