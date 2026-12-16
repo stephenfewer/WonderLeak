@@ -1,4 +1,4 @@
-Version 1.5.0 (Unreleased)
+Version 1.5.0 (2026-12-16)
 ----------------------------
 
 WonderLeak is now open source under the MIT License. Version 1.5.0 improves
