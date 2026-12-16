@@ -1,0 +1,6 @@
+RVA	Symbol	Addend	SourceSuffix	Line
+0x1010	dwarf_fixture_add	0	test\TestDwarf\fixture.rs	12
+0x1011	dwarf_fixture_add	1	test\TestDwarf\fixture.rs	12
+0x1030	dwarf_fixture_branch	0	test\TestDwarf\fixture.rs	20
+0x1034	dwarf_fixture_branch	4	test\TestDwarf\fixture.rs	20
+0x1100		0		0

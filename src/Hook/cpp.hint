@@ -1,0 +1,13 @@
+// Hint files help the Visual Studio IDE interpret Visual C++ identifiers
+// such as names of functions and macros.
+// For more information see https://go.microsoft.com/fwlink/?linkid=865984
+#define DF_DETOUR(RETURN_TYPE, CC, NAME, PARAMS) typedef RETURN_TYPE(CC* Ptr_##NAME)PARAMS; Ptr_##NAME Thunk_##NAME = nullptr; Ptr_##NAME Orig_##NAME = nullptr; RETURN_TYPE CC Hook_##NAME PARAMS
+#define WINAPI
+#define VOID
+#define _Out_
+#define _Out_ _SAL2_Source_(_Out_, (), _Out_impl_)
+#define DF_DETOUR_UNTYPED(RETURN_TYPE, CC, NAME, PARAMS)
+#define DF_DETOUR_UNTYPED_NAKED(RETURN_TYPE, CC, NAME, PARAMS)
+#define END_NO_FPO __pragma(optimize("", on))
+#define BEGIN_NO_FPO __pragma(optimize("g", off))
+#define BEGIN_NO_FPO __pragma(optimize("y", off))

@@ -1,0 +1,39 @@
+Mangled	Display
+@wl_corpus@nested@free_function$qv	wl_corpus::nested::free_function()
+@wl_corpus@nested@overloaded$qi	wl_corpus::nested::overloaded(int)
+@wl_corpus@nested@overloaded$qd	wl_corpus::nested::overloaded(double)
+@wl_corpus@Widget@$bctr$qv	wl_corpus::Widget::Widget()
+@wl_corpus@Widget@$bctr2$qv	wl_corpus::Widget::Widget()
+@wl_corpus@Widget@$bctr$qrx16wl_corpus@Widget	wl_corpus::Widget::Widget(wl_corpus::Widget&)
+@wl_corpus@Widget@$bctr2$qrx16wl_corpus@Widget	wl_corpus::Widget::Widget(wl_corpus::Widget&)
+@wl_corpus@Widget@$bdtr$qv	wl_corpus::Widget::~Widget()
+@wl_corpus@Widget@$bdtr1$qv	wl_corpus::Widget::~Widget()
+@wl_corpus@Widget@$bdtr2$qv	wl_corpus::Widget::~Widget()
+@wl_corpus@Widget@method$qi	wl_corpus::Widget::method(int)
+@wl_corpus@Widget@const_method$xqpxc	wl_corpus::Widget::const_method(const char *) const
+@wl_corpus@Widget@volatile_method$wql	wl_corpus::Widget::volatile_method(long) volatile
+@wl_corpus@Widget@cv_method$xwqv	wl_corpus::Widget::cv_method() const volatile
+@wl_corpus@Widget@cv_method$wxqv	wl_corpus::Widget::cv_method() const volatile
+@wl_corpus@Widget@$badd$xqi	wl_corpus::Widget::operator +(int) const
+@wl_corpus@Widget@$bsubs$qui	wl_corpus::Widget::operator [](unsigned int)
+@wl_corpus@Widget@$oo$xqv	wl_corpus::Widget::operator bool() const
+@wl_corpus@Widget@$oi$xqv	wl_corpus::Widget::operator int() const
+@wl_corpus@Widget@$od$xqv	wl_corpus::Widget::operator double() const
+@wl_corpus@Widget@Inner@method$qs	wl_corpus::Widget::Inner::method(short)
+@wl_corpus@%Box$i%@get$qrxi	wl_corpus::Box<int>::get(const int&)
+@wl_corpus@%Box$p16wl_corpus@Widget%@get$qrxp16wl_corpus@Widget	wl_corpus::Box<wl_corpus::Widget *>::get(wl_corpus::Widget * const&)
+@wl_corpus@%array_item$ii$i4$%$qra4$ii$i	int wl_corpus::array_item<int, 4>(int[4]&, int)
+@wl_corpus@pointers$qpipxixpirirxit1pqpxcul$iM16wl_corpus@Widgetqi$i	wl_corpus::pointers(int *, const int *, int * const, int&, const int&, int *, int (*)(const char *, unsigned long), int (wl_corpus::Widget::*)(int))
+@wl_corpus@call_cdecl$qi	wl_corpus::call_cdecl(int)
+@wl_corpus@call_stdcall$qqsi	__stdcall wl_corpus::call_stdcall(int)
+@wl_corpus@call_fastcall$qqri	__fastcall wl_corpus::call_fastcall(int)
+@WL_CORPUS@CALL_PASCAL$QI	__pascal WL_CORPUS::CALL_PASCAL(int)
+@wl_corpus@__UNNS__corpus_<hash>@AnonymousType@method$qv	wl_corpus::__UNNS__corpus_<hash>::AnonymousType::method()
+@wl_corpus@__UNNS__corpus_<hash>@call_anonymous$qv	wl_corpus::__UNNS__corpus_<hash>::call_anonymous()
+@wl_corpus@exercise_anonymous$qv	wl_corpus::exercise_anonymous()
+@_$DCA$@wl_corpus@Widget@$bctr$qv	__odtbl__ wl_corpus::Widget::Widget()
+@_$DCC$@wl_corpus@Widget@$bctr$qrx16wl_corpus@Widget	__odtbl__ wl_corpus::Widget::Widget(wl_corpus::Widget&)
+@_$ECTB$@wl_corpus@Widget@$bctr$qv	__ectbl__ wl_corpus::Widget::Widget()
+@_$ECTD$@wl_corpus@Widget@$bctr$qrx16wl_corpus@Widget	__ectbl__ wl_corpus::Widget::Widget(wl_corpus::Widget&)
+@$xt$p16wl_corpus@Widget	__tpdsc__ wl_corpus::Widget *
+@$xt$16wl_corpus@Widget	__tpdsc__ wl_corpus::Widget

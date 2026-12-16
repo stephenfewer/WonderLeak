@@ -1,0 +1,27 @@
+name: Bug report
+description: Report a reproducible problem with WonderLeak.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Leave out sensitive logs, symbols and session files.
+        [Report security issues privately](https://github.com/stephenfewer/WonderLeak/security/advisories/new).
+  - type: input
+    id: version
+    attributes:
+      label: WonderLeak version or commit
+  - type: input
+    id: environment
+    attributes:
+      label: Windows version, target architecture and compiler
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect, and what happened instead?

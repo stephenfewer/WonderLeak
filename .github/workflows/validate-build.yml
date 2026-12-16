@@ -1,0 +1,114 @@
+name: Build Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: validation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  repository-policy:
+    name: Repository policy
+    runs-on: windows-2025
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Validate source and dependency inventory
+        shell: pwsh
+        run: |
+          ./tools/Test-DependencyInventory.ps1
+          ./tools/Test-SourcePolicy.ps1
+
+      - name: Validate release metadata and generate SBOMs
+        shell: pwsh
+        run: ./tools/Test-ReleaseChecks.ps1
+
+  documentation:
+    name: Documentation
+    runs-on: windows-2025
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: lib/docnado/requirements.txt
+
+      - name: Validate and render documentation
+        shell: pwsh
+        run: ./tools/Invoke-Documentation.ps1
+
+  dependency-review:
+    name: Dependency review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Review dependency changes
+        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+        with:
+          comment-summary-in-pr: never
+          fail-on-severity: moderate
+          license-check: true
+
+  build:
+    name: Build ${{ matrix.configuration }} (${{ matrix.platform }})
+    needs: repository-policy
+    runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration: [Debug, Release]
+        platform: [x86, x64]
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Cache locked NuGet packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('src/VS/packages.lock.json') }}
+
+      - name: Stage pinned debugging tools
+        shell: pwsh
+        run: ./tools/Acquire-ReleaseDependencies.ps1
+
+      - name: Build and test
+        shell: pwsh
+        run: |
+          ./tools/Invoke-Build.ps1 `
+            -Platform "${{ matrix.platform }}" `
+            -Configuration "${{ matrix.configuration }}" `
+            -Rebuild

@@ -1,0 +1,11 @@
+[extend]
+useDefault = true
+
+# Dear ImGui's character input table compares two keyboard enum values.
+[[allowlists]]
+description = "Dear ImGui keypad range check"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^lib/imgui/imgui\.cpp$''']
+regexTarget = "match"
+regexes = ['''^key >= ImGuiKey_Keypad0 ?$''']

@@ -1,0 +1,36 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{871A60D0-00CD-4F84-A68A-6D40AA955A0A}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="TestBCB.cbproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="TestBCB">
+        <MSBuild Projects="TestBCB.cbproj"/>
+    </Target>
+    <Target Name="TestBCB:Clean">
+        <MSBuild Projects="TestBCB.cbproj" Targets="Clean"/>
+    </Target>
+    <Target Name="TestBCB:Make">
+        <MSBuild Projects="TestBCB.cbproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="TestBCB"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="TestBCB:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="TestBCB:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

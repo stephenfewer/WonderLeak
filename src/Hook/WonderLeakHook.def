@@ -1,0 +1,17 @@
+EXPORTS
+	DetourFinishHelperProcess @1 NONAME
+	WonderLeakAPI_SnapshotW
+	WonderLeakAPI_SnapshotA
+	WonderLeakAPI_SetThreadNameW
+	WonderLeakAPI_SetThreadNameA
+	WonderLeakAPI_IgnoreHeapAllocation
+	WonderLeakAPI_UserHeapCreateW
+	WonderLeakAPI_UserHeapCreateA
+	WonderLeakAPI_UserHeapAllocate
+	WonderLeakAPI_UserHeapReAllocate
+	WonderLeakAPI_UserHeapFree
+	WonderLeakAPI_UserHeapSize
+	WonderLeakAPI_UserHandlesCreateW
+	WonderLeakAPI_UserHandlesCreateA
+	WonderLeakAPI_UserHandlesAllocate
+	WonderLeakAPI_UserHandlesFree
